@@ -1,0 +1,12 @@
+REST API - JSON
+//make hybrid server
+GET/users- Lhtml document render
+GET/users- List of all users json
+GET/api/users/1 -get the users with id 1
+GET/api/users/2 -get the users with id 2
+
+/?Dynamic path param
+GEt/api/users/:id-->:id meand variable/Dynamic
+POST/api/users- create new user
+PATCH/api/users/1-Edit the user with id 1
+Delete/api/users/1-delete the uer with id 1
