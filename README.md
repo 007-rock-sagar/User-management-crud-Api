@@ -33,7 +33,7 @@ A lightweight user management REST API supporting `GET`, `POST`, `PATCH`, and `D
 
 ## Project Structure
 ```text
-user-management-crud-api/
+User-management-crud-Api/
 ├── index.js          # Main Express server and route definitions
 ├── database.json     # Local JSON file storing user records
 ├── package.json      # Project metadata and dependencies
@@ -49,8 +49,8 @@ user-management-crud-api/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com
-   cd user-management-crud-api
+   git clone https://github.com/007-rock-sagar/User-management-crud-Api.git
+   cd User-management-crud-Api
    ```
 
 2. **Install dependencies**
