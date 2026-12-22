@@ -1,11 +1,11 @@
 [
   {
     "id": 1,
-    "first_name": "Toinette",
-    "last_name": "Kenefick",
-    "email": "tkenefick0@wsj.com",
-    "gender": "Female",
-    "job_title": "Research Nurse"
+    "first_name": "Sakaldeo",
+    "last_name": "Tanti",
+    "email": "sdeo@nitp.ac.in",
+    "gender": "Male",
+    "job_title": "Forward deployed Developer"
   },
   {
     "id": 3,
@@ -7996,6 +7996,36 @@
     "first_name": "purnima",
     "last_name": "bharti",
     "gender": "feMale",
+    "job_title": "Software Developer"
+  },
+  {
+    "id": 1001,
+    "first_name": "purnima",
+    "last_name": "bharti",
+    "gender": "feMale",
+    "job_title": "Software Developer",
+    "email": "pb@nitp.ac.in"
+  },
+  {
+    "id": 1002,
+    "last_name": "stuti",
+    "gender": "feMale",
+    "job_title": "Software Developer",
+    "email": "pb@nitp.ac.in"
+  },
+  {
+    "id": 1003,
+    "last_name": "rani devi",
+    "gender": "feMale",
+    "job_title": "Software Developer",
+    "email": "pb@nitp.ac.in"
+  },
+  {
+    "id": 1004,
+    "first_name": "Sakaldeo",
+    "last_name": "Tanti",
+    "email": "sdeo@nitp.ac.in",
+    "gender": "Male",
     "job_title": "Software Developer"
   }
 ]

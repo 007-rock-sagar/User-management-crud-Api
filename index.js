@@ -1,11 +1,20 @@
 const express=require("express");
 const users=require("./database.json")
 const fs=require("fs")
+//import middleware
+const {middleware1,middleware2,middleware3}=require("./middlewares/logger")
+//import validator middlewares
+const {validatecreateuse,validateupdateuser, validatecreateuser}=require("./middlewares/validators.js");
 const app=express();
 const PORT=8000;
 //middleware--plugin  
 //this plugin converts the requested data  into a json obj
 app.use(express.urlencoded({extended:false}));
+//middleware 2
+app.use(middleware1)
+//middleware 3
+app.use(middleware2)
+app.use(middleware3)
 //Routes
 //1. all users
  app.get("/api/users",(req,resp)=>{
@@ -63,7 +72,7 @@ app.use(express.urlencoded({extended:false}));
     }
     return resp.json(user)
  })
- .patch((req,res)=>{
+ .patch(validateupdateuser,(req,res)=>{
     //Edit user with id 
     const body=req.body
     const id=Number(req.params.id)
@@ -104,7 +113,7 @@ app.use(express.urlencoded({extended:false}));
    
  })
   //3.post
- app.post("/api/users",(req,res)=>{
+ app.post("/api/users",validatecreateuser,(req,res)=>{
     //create new user
     const body=req.body//all things sent by user is stored in req.body
     console.log("Body",body)//we need too use middleware
