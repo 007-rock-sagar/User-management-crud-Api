@@ -26,11 +26,11 @@ function validateupdateuser(req,res,next){
     }
     //prevent overwriting user id or unknown fields
     const keys=Object.keys(update_body);
-    const invalidfields=keys.filter((key)=>!allowedfields.includes(key));
-    if(!invalidfields.length>0){
+    const invalidfields=keys.filter((key)=>!allowedfields.includes(key.trim()));
+    if(invalidfields.length>0){
         return res.status(400).json({
             status:"Validation failed",
-            message:`You need to patch only valid fields \n $invalid fields:{invalidfields}.Allowed fields: ${allowedfields.join(", ")}.`
+            message:`You need to patch only valid fields \n invalid fields:${invalidfields.join(", ")}.Allowed fields: ${allowedfields.join(", ")}.`
         });
     }
     if(update_body.email && !update_body.email.includes('@')){
