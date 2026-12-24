@@ -1,6 +1,6 @@
 # User-management-crud-Api
 
-A RESTful user management API built with Node.js, Express.js, and MongoDB (via Mongoose), supporting `GET`, `POST`, `PATCH`, and `DELETE` operations alongside modular logging and validation middlewares.
+A RESTful user management API built with Node.js, Express.js, and MongoDB (via Mongoose) following an MVC architecture, supporting `GET`, `POST`, `PATCH`, and `DELETE` operations with modular logging and validation middlewares.
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
@@ -11,13 +11,15 @@ A RESTful user management API built with Node.js, Express.js, and MongoDB (via M
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
 ## Features
+- **MVC Architecture:** Separates database connection (`connections.js`), Mongoose schemas (`models/users.js`), request handlers (`controllers/user.js`), and route definitions (`routes/user.js`) for maintainability.
 - **Full CRUD Operations:** Create, read, update, and delete user records stored in MongoDB (`user-management-api` database, `users` collection).
 - **Mongoose Schema & Constraints:**
   - Enforces required `first_name` and `email`, optional `last_name` and `job_title`, `gender` enum (`Male` / `Female`), unique `email` index (`409 Conflict` on duplicate key `11000`), and automatic `createdAt` / `updatedAt` timestamps.
   - Runs schema validation on updates (`runValidators: true`).
 - **Modular Custom Middlewares:**
-  - **Request Logging (`middlewares/logger.js`):** Chains `middleware1`, `middleware2`, and `middleware3` on incoming requests.
-  - **Input Validation (`middlewares/validators.js`):** Validates payloads via `validatecreateuser` and `validateupdateuser` before hitting Mongoose queries.
+  - **File Request Logger (`middlewares/index.js`):** Logs incoming requests via `logReqRes`.
+  - **Request Enrichment (`middlewares/logger.js`):** Handles custom request-logging/context middleware.
+  - **Input Validation (`middlewares/validators.js`):** Validates `POST` and `PATCH` payloads before hitting Mongoose queries.
 - **Hybrid Rendering:** Serves both JSON API responses (`/api/users`) and server-rendered HTML lists (`/users` showing `first_name - email`), plus sets the `X_myname` response header on `GET /api/users`.
 
 ## Tech Stack
@@ -41,22 +43,29 @@ A RESTful user management API built with Node.js, Express.js, and MongoDB (via M
 
 ```text
 User-management-crud-Api/
+├── controllers/
+│   └── user.js         # Async CRUD controller handlers
 ├── middlewares/
-│   ├── logger.js       # Custom request-logging middlewares (middleware1–3)
-│   └── validators.js   # Route-level validation (validatecreateuser, validateupdateuser)
-├── index.js            # Express server, Mongoose connection/schema, and routes
-├── database.json       # Legacy JSON seed/reference file (still imported in index.js)
-├── package.json        # Project metadata and dependencies
+│   ├── index.js        # File request logger (logReqRes)
+│   ├── logger.js       # Request enrichment middlewares
+│   └── validators.js   # POST and PATCH payload validation
+├── models/
+│   └── users.js        # Mongoose schema and User model
+├── routes/
+│   └── user.js         # Modular Express router (/api/users)
+├── connections.js      # MongoDB connection helper
+├── mvcindex.js         # Clean server entry point
+├── package.json        # Project metadata, scripts, and dependencies
 ├── .gitignore          # Ignored files (node_modules, log.txt, .env)
 ├── LICENSE             # MIT License
-└── README.md           # Project documentation
+└── README.md           # Documentation
 ```
 
 ## Getting Started
 
 ### Prerequisites
 - [Node.js](https://nodejs.org) installed on your machine
-- [MongoDB](https://www.mongodb.com) running locally on `mongodb://127.0.0.1:27017` (or update the connection string in `index.js`)
+- [MongoDB](https://www.mongodb.com) running locally on `mongodb://127.0.0.1:27017` (or update the connection string in `connections.js`)
 - [Postman](https://www.postman.com) or cURL for testing endpoints
 
 ### Installation & Running Locally
@@ -74,9 +83,9 @@ User-management-crud-Api/
 
 3. **Start the server**
    ```bash
-   node index.js
+   npm start
    ```
-   *(Or use `npm start` if you have `"start": "node index.js"` in your `package.json` scripts.)*
+   *(If you haven't set `"start": "nodemon index.js"` in `package.json`, run `node index.js`.)*
 
    The server starts on port `8000` and connects to MongoDB:
    ```text
